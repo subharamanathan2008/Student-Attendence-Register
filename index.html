@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Classroll | Student Attendance</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Classroll home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>classroll</span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span class="nav-icon" aria-hidden="true">▦</span>Overview</a>
+        <a class="nav-link" href="#students"><span class="nav-icon" aria-hidden="true">♧</span>Students</a>
+        <a class="nav-link" href="#attendance"><span class="nav-icon" aria-hidden="true">◷</span>Attendance</a>
+        <a class="nav-link" href="#report"><span class="nav-icon" aria-hidden="true">▤</span>Reports</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="avatar avatar-purple">T</div>
+        <div><strong>Teacher workspace</strong><span>Attendance admin</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumbs">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><div class="avatar avatar-green" aria-label="Teacher profile">T</div></div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">YOUR CLASSROOM AT A GLANCE</p>
+          <h1>Good morning, Teacher <span aria-hidden="true">✦</span></h1>
+          <p class="subtitle">Keep track of your students and daily attendance.</p>
+        </div>
+        <a class="button button-primary heading-button" href="#add-student"><span aria-hidden="true">＋</span> Add a student</a>
+      </section>
+
+      <section class="stats-grid" aria-label="Class summary">
+        <article class="stat-card"><div class="stat-icon icon-lilac" aria-hidden="true">♧</div><div class="stat-copy"><span>Total students</span><strong id="studentCount">0</strong></div><span class="stat-note">In your class</span></article>
+        <article class="stat-card"><div class="stat-icon icon-mint" aria-hidden="true">✓</div><div class="stat-copy"><span>Present today</span><strong id="presentCount">0</strong></div><span class="stat-note">For selected date</span></article>
+        <article class="stat-card"><div class="stat-icon icon-peach" aria-hidden="true">◷</div><div class="stat-copy"><span>Absent today</span><strong id="absentCount">0</strong></div><span class="stat-note">For selected date</span></article>
+        <article class="stat-card"><div class="stat-icon icon-blue" aria-hidden="true">▤</div><div class="stat-copy"><span>Classes recorded</span><strong id="classCount">0</strong></div><span class="stat-note">Attendance dates</span></article>
+      </section>
+
+      <section class="panel attendance-panel" id="attendance">
+        <div class="section-heading">
+          <div><p class="eyebrow">DAILY REGISTER</p><h2>Mark attendance</h2><p class="section-description">Choose a date, set each student’s status, and save the register.</p></div>
+          <label class="date-control" for="attendanceDate"><span aria-hidden="true">▦</span><input id="attendanceDate" type="date" aria-label="Attendance date"></label>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar-label"><span class="live-dot"></span><span id="registerDateLabel">Today’s register</span></div>
+          <div class="toolbar-actions">
+            <button class="button button-quiet" id="markAllPresent" type="button">Mark all present</button>
+            <button class="button button-quiet" id="markAllAbsent" type="button">Mark all absent</button>
+            <button class="button button-primary save-button" id="saveAttendance" type="button">Save attendance</button>
+          </div>
+        </div>
+        <div class="table-wrap" id="students">
+          <table>
+            <thead><tr><th scope="col">STUDENT</th><th scope="col">REGISTER NO.</th><th scope="col">DEPARTMENT</th><th scope="col">YEAR</th><th scope="col">ATTENDANCE</th><th scope="col">STATUS</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyStudents"><span class="empty-icon" aria-hidden="true">♧</span><strong>No students yet</strong><p>Add your first student to start taking attendance.</p><a class="button button-primary" href="#add-student">Add a student</a></div>
+        </div>
+        <p class="table-footnote">Attendance percentage is based on all saved class dates for each student.</p>
+      </section>
+
+      <section class="lower-grid">
+        <section class="panel add-panel" id="add-student">
+          <div class="section-heading compact-heading"><div><p class="eyebrow">CLASS ROSTER</p><h2>Add a student</h2></div><span class="heading-symbol" aria-hidden="true">＋</span></div>
+          <form id="studentForm">
+            <div class="form-grid">
+              <label class="field field-wide" for="studentName"><span>Student name</span><input id="studentName" name="name" type="text" placeholder="e.g. Alex Morgan" maxlength="80" required></label>
+              <label class="field" for="registerNumber"><span>Register number</span><input id="registerNumber" name="registerNumber" type="text" placeholder="e.g. CS2024001" maxlength="30" required></label>
+              <label class="field" for="department"><span>Department</span><input id="department" name="department" type="text" placeholder="e.g. Computer Science" maxlength="60" required></label>
+              <label class="field field-wide" for="studentYear"><span>Year</span><select id="studentYear" name="year" required><option value="" selected disabled>Select academic year</option><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option><option value="5">Year 5</option></select></label>
+            </div>
+            <button class="button button-primary form-submit" type="submit">Add student <span aria-hidden="true">→</span></button>
+          </form>
+        </section>
+
+        <section class="panel report-panel" id="report">
+          <div class="section-heading compact-heading"><div><p class="eyebrow">ATTENDANCE SUMMARY</p><h2>Class report</h2></div><span class="heading-symbol report-symbol" aria-hidden="true">▤</span></div>
+          <p class="section-description report-description">Totals across all students and saved class dates.</p>
+          <div class="report-total"><span>Total class dates</span><strong id="reportClassCount">0</strong></div>
+          <div class="report-total"><span>Present entries</span><strong class="text-green" id="reportPresentCount">0</strong></div>
+          <div class="report-total"><span>Absent entries</span><strong class="text-orange" id="reportAbsentCount">0</strong></div>
+          <div class="report-total report-last"><span>Overall attendance</span><strong id="overallPercentage">—</strong></div>
+          <p class="report-note">Individual totals and percentages are shown in the student table.</p>
+        </section>
+      </section>
+      <footer class="page-footer">Made for a more organized classroom <span aria-hidden="true">✦</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
